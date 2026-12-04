@@ -50,6 +50,8 @@ books = data('books.json')
 areas = data('study-areas.json')
 end_card = data('guide-end-card.json')
 pages = data('pages.json')
+_dl = os.path.join(SRC, 'downloads', 'downloads.json')
+downloads = json.load(open(_dl, encoding='utf-8')) if os.path.exists(_dl) else []
 
 NAV_ACTIVE = 'color: #7C5E26; text-decoration: none; border-bottom: 1px solid #B8924A; padding-bottom: 2px'
 NAV_PLAIN = 'color: #1B2F47; text-decoration: none; '
@@ -72,6 +74,11 @@ HEAD = '''<!doctype html>
 <meta property="og:title" content="{{page_title}}">
 <meta property="og:description" content="{{description}}">
 <meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{share_image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Get Real Integrative Health: I don't treat symptoms. I read signals.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14304F">
 <link rel="icon" href="{{favicon}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,13 +104,15 @@ def render(body, out, title, description, extra=None):
     common = {'root': root, 'booking_url': site['booking_url'], 'email': site['email'],
               'instagram_url': site['instagram_url'], **nav}
     vals = dict(common)
+    vals['portrait_art'] = Raw(rd('templates', f"portrait-{os.environ.get('PORTRAIT') or site.get('portrait_placeholder', 'botanical')}.html"))
     vals['header'] = Raw(fill(rd('layout', 'header.html'), common))
     vals['footer'] = Raw(fill(rd('layout', 'footer.html'), common))
     vals.update(extra or {})
     canonical = site['site_url'].rstrip('/') + '/' + ('' if out == 'index.html' else out)
     head = fill(HEAD, {'page_title': title, 'description': description, 'canonical': canonical,
                        'favicon': FAVICON, 'root': root, 'wrapper_style': layout['wrapper_style'],
-                       'motion_classes': MOTION_CLASSES})
+                       'motion_classes': MOTION_CLASSES,
+                       'share_image': site['site_url'].rstrip('/') + '/assets/share.png'})
     html_out = head + fill(body, vals).strip() + fill(TAIL, {'root': root})
     path = os.path.join(OUT, out)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -123,6 +132,9 @@ def build():
     for f in os.listdir(os.path.join(SRC, 'assets')):
         shutil.copy(os.path.join(SRC, 'assets', f), os.path.join(OUT, 'assets', f))
     open(os.path.join(OUT, '.nojekyll'), 'w').close()
+    dl = os.path.join(SRC, 'downloads')  # printable PDFs, made by tools/make_pdfs.py
+    if os.path.isdir(dl):
+        shutil.copytree(dl, os.path.join(OUT, 'downloads'), ignore=shutil.ignore_patterns('*.json'))
 
     guide_cards = Raw(''.join(
         fill(rd('templates', 'guide-card-featured.html' if i == 0 else 'guide-card.html'),
@@ -130,7 +142,8 @@ def build():
         for i, g in enumerate(guides)))
     lists = {'list:study-areas': Raw(items('study-area.html', areas)),
              'list:guides': guide_cards,
-             'list:books': Raw(items('book.html', books))}
+             'list:books': Raw(items('book.html', books)),
+             'list:downloads': Raw(items('download-row.html', downloads, lambda i, r: {'root': ''}))}
 
     for p in pages:
         render(rd('pages', p['file']), p['file'], p['title'], p['description'], lists)
@@ -144,7 +157,7 @@ def build():
         else:
             nxt = {'href': 'resources.html', **end_card}
         nxt_html = fill(rd('templates', 'guide-next.html'), {**nxt, 'root': root})
-        extra = {'guide.step': i + 1, 'guide.total': len(guides), 'guide.title': g['title'],
+        extra = {'guide.slug': g['slug'], 'guide.step': i + 1, 'guide.total': len(guides), 'guide.title': g['title'],
                  'guide.subtitle': g['subtitle'], 'guide.time': g['time'], 'guide_next': Raw(nxt_html)}
         render(rd('guides', g['slug'] + '.html'), out, f"{g['title']} — Get Real Integrative Health",
                f"{g['subtitle']}. {g['blurb']}", extra)

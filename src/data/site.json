@@ -5,5 +5,7 @@
   "email": "getrealnut@gmail.com",
   "instagram_url": "https://www.instagram.com/getrealnutrition/",
   "site_url": "https://getrealintegrative.com",
-  "custom_domain": ""
+  "custom_domain": "",
+  "portrait_placeholder": "botanical",
+  "_portrait_note": "Until Maria's photo exists: \"botanical\" or \"signal\" (src/templates/portrait-<name>.html)."
 }
