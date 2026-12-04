@@ -78,6 +78,7 @@ HEAD = '''<!doctype html>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Get Real Integrative Health: I don't treat symptoms. I read signals.">
+<meta name="google-site-verification" content="l65SGPJiVQB1NOEKsxXRSzo-Hp5_cMzQctp9LZo-2fg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14304F">
 <link rel="icon" href="{{favicon}}">
