@@ -168,6 +168,15 @@ def build():
     if site.get('custom_domain'):
         with open(os.path.join(OUT, 'CNAME'), 'w') as f:
             f.write(site['custom_domain'] + '\n')
+    base = site['site_url'].rstrip('/') + '/'
+    urls = [base] + [base + p['file'] for p in pages if p['file'] != 'index.html'] + \
+           [base + f"guides/{g['slug']}.html" for g in guides]
+    with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        f.writelines(f'  <url><loc>{u}</loc></url>\n' for u in urls)
+        f.write('</urlset>\n')
+    with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
+        f.write(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')
     print(f'Built {len(pages) + len(guides)} pages into docs/')
 
 
