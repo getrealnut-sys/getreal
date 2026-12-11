@@ -23,16 +23,15 @@ a{color:#1B2F47}a:hover{color:#7C5E26}
 @media (max-width: 1050px){
   .hero-in{padding-bottom:40px!important}
   .hero-art{min-height:300px!important}
-  .hero-art-home{min-height:440px!important}
+  .hero-art-home{min-height:0!important;padding:16px 0 56px}
 }
 @media (max-width: 760px){
-  header nav{padding:12px 20px!important;row-gap:10px!important}
+  header nav{padding:12px 20px!important;row-gap:10px!important;column-gap:12px!important}
   .nav-book-m{display:inline-flex}
   .nav-book{display:none!important}
   .navlinks{order:2}
   .hero-in{padding-top:48px!important;padding-bottom:24px!important}
   .hero-art{min-height:200px!important}
-  .hero-art-home{min-height:380px!important}
 }
 @media (max-width: 760px){.navlinks{width:100%;flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.navlinks::-webkit-scrollbar{display:none}.navlinks a{white-space:nowrap;flex:0 0 auto}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
