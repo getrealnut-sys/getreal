@@ -6,6 +6,6 @@
   "instagram_url": "https://www.instagram.com/getrealnutrition/",
   "site_url": "https://getrealintegrative.com",
   "custom_domain": "getrealintegrative.com",
-  "portrait_placeholder": "botanical",
-  "_portrait_note": "Until Maria's photo exists: \"botanical\" or \"signal\" (src/templates/portrait-<name>.html)."
+  "portrait_placeholder": "photo",
+  "_portrait_note": "\"photo\" uses src/assets/maria-portrait.jpg. Placeholders: \"botanical\" or \"signal\" (src/templates/portrait-<name>.html)."
 }
