@@ -60,3 +60,5 @@ a:focus-visible,button:focus-visible{outline:2px solid #B8924A;outline-offset:3p
    The card keeps its size so the layout does not move; its arch, rim, fill and shadow are removed. */
 div:has(> .portrait-photo){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;align-items:center!important}
 .portrait-photo{display:block;width:70%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 0;border-radius:12px;box-shadow:0 12px 30px rgba(20,48,79,.2)}
+/* About page: when the photo and the story stack (narrow screens), the photo must not stay pinned over the text. */
+@media (max-width: 1050px){.rv[style*="position: sticky"]{position:static!important}}
