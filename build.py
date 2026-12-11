@@ -95,7 +95,7 @@ HEAD = '''<!doctype html>
 TAIL = '\n</div>\n<script src="{{root}}assets/motion.js"></script>\n</body>\n</html>\n'
 
 # Motion effects in use (see src/assets/motion.css). Remove one to turn it off site-wide.
-MOTION_CLASSES = 'm-progress m-parallax m-stagger m-condense m-fade'
+MOTION_CLASSES = 'm-progress m-parallax m-stagger m-condense'
 
 
 def render(body, out, title, description, extra=None):

@@ -6,17 +6,33 @@ a{color:#1B2F47}a:hover{color:#7C5E26}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hero-in>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
-.hero-in>*:nth-child(2){animation-delay:.12s}.hero-in>*:nth-child(3){animation-delay:.24s}.hero-in>*:nth-child(4){animation-delay:.36s}.hero-in>*:nth-child(5){animation-delay:.48s}.hero-in>*:nth-child(6){animation-delay:.6s}
+.hero-in>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-in>*:nth-child(2){animation-delay:.05s}.hero-in>*:nth-child(3){animation-delay:.1s}.hero-in>*:nth-child(4){animation-delay:.15s}.hero-in>*:nth-child(5){animation-delay:.2s}.hero-in>*:nth-child(6){animation-delay:.25s}
 .sig{animation:dash 10s linear infinite}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-in-out infinite}
 .topo{transform-box:fill-box;transform-origin:center;animation:breathe 14s ease-in-out infinite}
 .wash{animation:float 12s ease-in-out infinite}
-.art-in{animation:rise 1.4s .2s cubic-bezier(.2,.7,.2,1) both}
+.art-in{animation:rise 1s .1s cubic-bezier(.2,.7,.2,1) both}
 .lift{transition:transform .35s ease, box-shadow .35s ease}.lift:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,48,79,.12)}
 @supports (animation-timeline: view()){
 .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
 .rule{transform-origin:left;animation:grow linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+}
+/* Hero art column: smaller once it stacks under the text (no side-by-side room) */
+.nav-book-m{display:none}
+@media (max-width: 1050px){
+  .hero-in{padding-bottom:40px!important}
+  .hero-art{min-height:300px!important}
+  .hero-art-home{min-height:440px!important}
+}
+@media (max-width: 760px){
+  header nav{padding:12px 20px!important;row-gap:10px!important}
+  .nav-book-m{display:inline-flex}
+  .nav-book{display:none!important}
+  .navlinks{order:2}
+  .hero-in{padding-top:48px!important;padding-bottom:24px!important}
+  .hero-art{min-height:200px!important}
+  .hero-art-home{min-height:380px!important}
 }
 @media (max-width: 760px){.navlinks{width:100%;flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.navlinks::-webkit-scrollbar{display:none}.navlinks a{white-space:nowrap;flex:0 0 auto}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}

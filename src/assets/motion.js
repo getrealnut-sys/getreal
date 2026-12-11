@@ -6,7 +6,9 @@
   var header = document.querySelector('header');
   var hero = document.querySelector('section');
   var art = hero && hero.querySelector('svg.art-in'); art = art && art.parentElement;
-  if (art) art.classList.add('m-par');
+  if (art) { art.classList.add('m-par'); hero.classList.add('m-hero'); }
+  // parallax only while the art sits beside the text; once it stacks under the text it would slide over it
+  var beside = function () { var t = art && art.previousElementSibling; return !!t && Math.abs(art.offsetTop - t.offsetTop) < 4; };
 
   // stagger: siblings inside the same grid or row get increasing delays
   var groups = new Map();
@@ -22,21 +24,11 @@
   var tick = function () {
     var y = window.scrollY || 0, max = (document.documentElement.scrollHeight - window.innerHeight) || 1;
     bar.style.transform = 'scaleX(' + Math.min(1, y / max) + ')';
-    if (art) art.style.transform = on('m-parallax') && y < window.innerHeight * 1.5 ? 'translateY(' + (y * 0.35) + 'px)' : '';
+    if (art) art.style.transform = on('m-parallax') && beside() ? 'translateY(' + (Math.min(y, hero.offsetHeight) * 0.25) + 'px)' : '';
     if (header) header.classList.toggle('m-slim', y > 60);
   };
   var queued = false;
   window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; tick(); }); } }, { passive: true });
   window.addEventListener('resize', tick); h.addEventListener('m-change', tick); tick();
 
-  // soft page fades on links to other pages of the site
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || !on('m-fade') || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    var href = a.getAttribute('href');
-    if (!href || /^(https?:|mailto:|#)/.test(href) || href.indexOf('#') > 0 && a.pathname === location.pathname) return;
-    e.preventDefault(); document.body.classList.add('m-out');
-    setTimeout(function () { location.href = a.href; }, 300);
-  });
-  window.addEventListener('pageshow', function () { document.body.classList.remove('m-out'); });
 })();

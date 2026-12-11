@@ -32,4 +32,4 @@ GitHub Pages → Deploy from a branch → `main`, folder `/docs`.
 
 ## Motion
 
-Five scroll effects are on: a gold reading-progress line, gentle parallax on the hero artwork, staggered card reveals, a menu that slims on scroll, and soft fades between pages. They live in `src/assets/motion.css` and `motion.js`, and are skipped for visitors whose device asks for reduced motion. To turn one off, remove its class from `MOTION_CLASSES` in `build.py`.
+Four scroll effects are on: a gold reading-progress line, gentle parallax on the hero artwork (wide screens only, where the art sits beside the text), staggered card reveals, and a menu that slims on scroll. Soft fades between pages were removed on Dec 11 2026 because they slowed every page. They live in `src/assets/motion.css` and `motion.js`, and are skipped for visitors whose device asks for reduced motion. To turn one off, remove its class from `MOTION_CLASSES` in `build.py`.
