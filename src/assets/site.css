@@ -57,4 +57,4 @@ a:focus-visible,button:focus-visible{outline:2px solid #B8924A;outline-offset:3p
 }
 
 /* TEST BRANCH ONLY: hide the portrait cards to capture the background art for a mock-up. Do not merge. */
-.art-in, .rv > div[style*="aspect-ratio: 3 / 4"]{visibility:hidden!important}
+div.art-in, .rv > div[style*="aspect-ratio: 3 / 4"]{visibility:hidden!important}
