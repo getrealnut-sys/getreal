@@ -1,0 +1,33 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://getrealintegrative.com/#website",
+      "url": "https://getrealintegrative.com/",
+      "name": "Get Real Integrative Health",
+      "publisher": { "@id": "https://getrealintegrative.com/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://getrealintegrative.com/#organization",
+      "name": "Get Real Integrative Health",
+      "url": "https://getrealintegrative.com/",
+      "description": "One-on-one integrative health practice. Maria Providencia Castro connects your history, your habits, and functional lab testing into one clear plan built around how your body actually works. Sessions are virtual, over Google Meet.",
+      "email": "maria@getrealintegrative.com",
+      "image": "https://getrealintegrative.com/assets/share.png",
+      "founder": { "@id": "https://getrealintegrative.com/about.html#maria" },
+      "sameAs": ["https://www.instagram.com/getrealnutrition/"],
+      "knowsAbout": [
+        "Integrative health",
+        "Functional lab testing",
+        "Blood sugar balance",
+        "Cholesterol and heart health",
+        "Weight management",
+        "Stress and resilience",
+        "Cellular detoxification",
+        "Supplement strategy"
+      ]
+    }
+  ]
+}

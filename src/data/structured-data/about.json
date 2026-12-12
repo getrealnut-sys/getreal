@@ -1,0 +1,52 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://getrealintegrative.com/about.html#webpage",
+  "url": "https://getrealintegrative.com/about.html",
+  "name": "About Maria Providencia Castro",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://getrealintegrative.com/about.html#maria",
+    "name": "Maria Providencia Castro",
+    "jobTitle": "Integrative Health Practitioner",
+    "description": "Data analyst turned integrative health practitioner. Thirteen years of reading patterns in numbers, and more than a decade of reading them in people.",
+    "image": "https://getrealintegrative.com/assets/maria-portrait.jpg",
+    "url": "https://getrealintegrative.com/about.html",
+    "email": "maria@getrealintegrative.com",
+    "worksFor": { "@id": "https://getrealintegrative.com/#organization" },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "American College of Healthcare Sciences"
+    },
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Bachelor of Science in Integrative Health Sciences, Aromatherapy Specialization",
+        "credentialCategory": "degree",
+        "dateCreated": "2023",
+        "recognizedBy": { "@type": "CollegeOrUniversity", "name": "American College of Healthcare Sciences" }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Diploma in Holistic Health Practice",
+        "credentialCategory": "diploma",
+        "dateCreated": "2016",
+        "recognizedBy": { "@type": "CollegeOrUniversity", "name": "American College of Healthcare Sciences" }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Certificate in Homeopathy Consulting",
+        "credentialCategory": "certificate",
+        "dateCreated": "2016",
+        "recognizedBy": { "@type": "CollegeOrUniversity", "name": "American College of Healthcare Sciences" }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Certificate in Wellness Consulting",
+        "credentialCategory": "certificate",
+        "dateCreated": "2016",
+        "recognizedBy": { "@type": "CollegeOrUniversity", "name": "American College of Healthcare Sciences" }
+      }
+    ]
+  }
+}

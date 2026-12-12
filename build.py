@@ -98,6 +98,16 @@ TAIL = '\n</div>\n<script src="{{root}}assets/motion.js"></script>\n</body>\n</h
 MOTION_CLASSES = 'm-progress m-parallax m-stagger m-condense'
 
 
+def structured_data(out):
+    """Search-engine structured data (JSON-LD) for a page, from src/data/structured-data/<page>.json if present."""
+    path = os.path.join(SRC, 'data', 'structured-data', out.replace('/', '-').replace('.html', '.json'))
+    if not os.path.exists(path):
+        return ''
+    with open(path, encoding='utf-8') as f:
+        block = json.dumps(json.load(f), indent=2, ensure_ascii=False).replace('</', '<\\/')
+    return '<script type="application/ld+json">\n' + block + '\n</script>\n'
+
+
 def render(body, out, title, description, extra=None):
     root = '../' * out.count('/')
     section = 'resources' if out.startswith('guides/') else NAV_KEYS.get(out)  # guides sit under Resources
@@ -114,6 +124,7 @@ def render(body, out, title, description, extra=None):
                        'favicon': FAVICON, 'root': root, 'wrapper_style': layout['wrapper_style'],
                        'motion_classes': MOTION_CLASSES,
                        'share_image': site['site_url'].rstrip('/') + '/assets/share.png'})
+    head = head.replace('</head>', structured_data(out) + '</head>', 1)
     html_out = head + fill(body, vals).strip() + fill(TAIL, {'root': root})
     path = os.path.join(OUT, out)
     os.makedirs(os.path.dirname(path), exist_ok=True)

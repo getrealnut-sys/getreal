@@ -14,6 +14,7 @@ Edit files in `src/`, then run `python3 build.py`. It rewrites `docs/`.
 | Short reads (books) | `src/data/books.json` |
 | Areas of study on About | `src/data/study-areas.json` |
 | Page titles and search descriptions | `src/data/pages.json` |
+| Structured data for Google (JSON-LD) on Home, About, Work With Me | `src/data/structured-data/` |
 | Page content | `src/pages/`, `src/guides/` |
 | Shared menu and footer | `src/layout/` |
 
