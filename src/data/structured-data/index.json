@@ -17,7 +17,7 @@
       "email": "maria@getrealintegrative.com",
       "image": "https://getrealintegrative.com/assets/share.png",
       "founder": { "@id": "https://getrealintegrative.com/about.html#maria" },
-      "sameAs": ["https://www.instagram.com/getrealnutrition/"],
+      "sameAs": ["https://www.instagram.com/getrealintegrative/"],
       "knowsAbout": [
         "Integrative health",
         "Functional lab testing",
