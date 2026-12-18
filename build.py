@@ -172,7 +172,7 @@ def build():
         extra = {'guide.slug': g['slug'], 'guide.step': i + 1, 'guide.total': len(guides), 'guide.title': g['title'],
                  'guide.subtitle': g['subtitle'], 'guide.time': g['time'], 'guide_next': Raw(nxt_html)}
         render(rd('guides', g['slug'] + '.html'), out, f"{g['title']} — Get Real Integrative Health",
-               f"{g['subtitle']}. {g['blurb']}", extra)
+               f"{g['subtitle'].rstrip('.')}. {g['blurb']}", extra)
 
     if site.get('booking_url_is_placeholder'):
         print('NOTE: booking_url in src/data/site.json is still a placeholder. Set the real booking link before launch.')
